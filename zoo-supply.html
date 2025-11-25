@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zoo Supply Control Center - Fruit Shop</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header role="banner">
+      <div class="header-center">
+        <a href="index.html" class="logo" aria-label="Go to homepage">
+          <img
+            src="img/fruit-shop-logo.webp"
+            class="logo-img"
+            alt="Fruit Shop Logo"
+          />
+          <span class="products-text" style="text-align: center">
+            View Products
+          </span>
+        </a>
+        <nav role="navigation" aria-label="Main navigation">
+          <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="bundles.html">Bundles</a>
+            <a href="personality-quiz.html" class="quiz-link">🌟 Fruit Quiz</a>
+            <a href="subscription.html" class="subscription-link">🍎 Subscription</a>
+            <a href="zoo-supply.html" class="active">🦒 Zoo Supply</a>
+          </div>
+          <a
+            href="basket.html"
+            class="basket-link"
+            aria-label="View shopping basket"
+            style="position: relative"
+          >
+            <img
+              src="img/basket-icon.png"
+              class="basket-img"
+              alt="Shopping basket icon"
+            />
+            <span class="basket-text">View shopping basket</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" role="main">
+      <section class="zoo-hero">
+        <p class="hero-eyebrow">Zoo Supply Command</p>
+        <h1>Fresh fruit logistics for hungry animals.</h1>
+        <p>
+          Build species-specific crates, monitor feeding cadences, and keep every
+          enclosure stocked with the right produce profile. Tap a crate to arm
+          handlers or dispatch a scheduled drop.
+        </p>
+        <div class="hero-cta">
+          <button class="cart-action-btn" onclick="addBundle('fruit_feast')">
+            Load All Enclosures
+          </button>
+          <a class="secondary-link" href="basket.html">Review Current Manifest →</a>
+        </div>
+      </section>
+
+      <section class="zoo-grid" aria-label="Animal-specific fruit crates">
+        <article class="zoo-card">
+          <div class="animal-icon" role="img" aria-label="Monkey icon">🐒</div>
+          <h3>Primate Energy Crate</h3>
+          <p class="zoo-tagline">Stage Slap Bananas + Bruised Granny Apples</p>
+          <ul>
+            <li>High sugar window for tree-to-tree sprints</li>
+            <li>Bonus peel pile for enrichment</li>
+            <li>Approved for capuchins & howlers</li>
+          </ul>
+          <button onclick="addBundle('healthy_mix')" class="cart-action-btn">
+            Add to Manifest
+          </button>
+        </article>
+
+        <article class="zoo-card">
+          <div class="animal-icon" role="img" aria-label="Elephant icon">🐘</div>
+          <h3>Elephant Hydration Pallet</h3>
+          <p class="zoo-tagline">Sour Finale Lemons + misting instructions</p>
+          <ul>
+            <li>Pre-scored rind for trunk-friendly hydration</li>
+            <li>Vitamin C boost during parade drills</li>
+            <li>Pairs with existing splash pools</li>
+          </ul>
+          <button onclick="addBundle('citrus_lovers')" class="cart-action-btn">
+            Add to Manifest
+          </button>
+        </article>
+
+        <article class="zoo-card">
+          <div class="animal-icon" role="img" aria-label="Bird icon">🦜</div>
+          <h3>Aviary Rainbow Mix</h3>
+          <p class="zoo-tagline">Micro-cut bananas + misted apples</p>
+          <ul>
+            <li>No-choke slices for macaws & cockatoos</li>
+            <li>Perch cups included in every shipment</li>
+            <li>Optional enrichment skewers</li>
+          </ul>
+          <button onclick="addBundle('tropical_party')" class="cart-action-btn">
+            Add to Manifest
+          </button>
+        </article>
+      </section>
+
+      <section class="zoo-logistics">
+        <div>
+          <h3>Cold Chain</h3>
+          <p>
+            Dispatch vans leave every two hours with insulated crates and UV
+            sensors to ensure fruit ripeness stays within each species envelope.
+          </p>
+        </div>
+        <div>
+          <h3>Handler Briefings</h3>
+          <p>
+            Download printable prep cards for keepers—each crate includes feeding
+            tips, portion sizing, and enrichment prompts.
+          </p>
+        </div>
+        <div>
+          <h3>Waste Tracking</h3>
+          <p>
+            Scan the QR sticker after each feeding to log leftovers. Analytics feed
+            back into ordering recommendations.
+          </p>
+        </div>
+      </section>
+
+      <section class="zoo-schedule" aria-labelledby="zoo-schedule-heading">
+        <h2 id="zoo-schedule-heading">Daily Feeding Cadence</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Enclosure</th>
+              <th>Fruit Package</th>
+              <th>Handler Tasks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>08:00</td>
+              <td>Great Ape Ridge</td>
+              <td>Primate Energy Crate</td>
+              <td>Stage toss enrichment + hydration check</td>
+            </tr>
+            <tr>
+              <td>10:30</td>
+              <td>Savannah Giants</td>
+              <td>Elephant Hydration Pallet</td>
+              <td>Mix lemon mist, refill mud wallow</td>
+            </tr>
+            <tr>
+              <td>13:00</td>
+              <td>Tropical Aviary</td>
+              <td>Aviary Rainbow Mix</td>
+              <td>Rotate perch cups, hang new skewers</td>
+            </tr>
+            <tr>
+              <td>16:00</td>
+              <td>Nocturnal House</td>
+              <td>Custom small-batch blend</td>
+              <td>Prep overnight chillers, log leftovers</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="zoo-cta">
+        <h2>Ready to restock every enclosure?</h2>
+        <p>
+          Build your next shipment, then coordinate with keepers directly from the
+          manifest. We'll stage the crates and alert your loading dock when they're
+          sealed.
+        </p>
+        <div class="hero-cta">
+          <a href="basket.html" class="cart-action-btn">Finalize Manifest</a>
+          <a href="subscription.html" class="secondary-link">Automate Recurring Deliveries →</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="shop.js"></script>
+    <script src="footer.js"></script>
+  </body>
+</html>
+
