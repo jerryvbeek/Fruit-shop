@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fruit Subscription - Fruit Shop</title>
+  <title>Residue Refill Plan - Overripe Arsenal</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -28,28 +28,31 @@
     </div>
   </header>
   <main id="main-content" role="main">
-    <div class="content-box" style="max-width: 500px; margin: 2rem auto;">
-      <h1>Personalized Fruit Subscription</h1>
+    <div class="content-box" style="max-width: 520px; margin: 2rem auto;">
+      <h1>Residue Refill Subscription</h1>
+      <p style="text-align:center; color:#b5b3bd;">
+        Keep your backstage cooler stocked with ethically overripe fruit. We age, bruise, and deliver on your heckling schedule.
+      </p>
       <form id="subscriptionForm">
-        <label for="boxSize">Box Size:</label>
+        <label for="boxSize">Crate Size:</label>
         <select id="boxSize" name="boxSize" required>
           <option value="">Select size</option>
-          <option value="small">Small (5 fruits)</option>
-          <option value="medium">Medium (10 fruits)</option>
-          <option value="large">Large (20 fruits)</option>
+          <option value="small">Sling Bag (5 fruits)</option>
+          <option value="medium">Pit Crew Crate (12 fruits)</option>
+          <option value="large">Tour Bus Locker (24 fruits)</option>
         </select>
         <br /><br />
-        <label>Choose your fruits:</label><br />
-        <input type="checkbox" name="fruits" value="Apple" /> Apple 🍏<br />
-        <input type="checkbox" name="fruits" value="Banana" /> Banana 🍌<br />
-        <input type="checkbox" name="fruits" value="Lemon" /> Lemon 🍋<br />
+        <label>Choose your ammo:</label><br />
+        <input type="checkbox" name="fruits" value="Bruised Granny Apple" /> Bruised Granny Apple 🍏<br />
+        <input type="checkbox" name="fruits" value="Stage Slap Banana" /> Stage Slap Banana 🍌<br />
+        <input type="checkbox" name="fruits" value="Sour Finale Lemon" /> Sour Finale Lemon 🍋<br />
         <br />
-        <label for="frequency">Delivery Frequency:</label>
+        <label for="frequency">Delivery Rhythm:</label>
         <select id="frequency" name="frequency" required>
           <option value="">Select frequency</option>
-          <option value="weekly">Weekly</option>
-          <option value="biweekly">Bi-Weekly</option>
-          <option value="monthly">Monthly</option>
+          <option value="weekly">Weekly (ongoing disaster)</option>
+          <option value="biweekly">Bi-weekly (festival season)</option>
+          <option value="monthly">Monthly (arena tour)</option>
         </select>
         <br /><br />
         <label for="name">Name:</label>
@@ -79,10 +82,11 @@
       let subs = JSON.parse(localStorage.getItem('subscriptions') || '[]');
       subs.push(subscription);
       localStorage.setItem('subscriptions', JSON.stringify(subs));
-      document.getElementById('confirmationMsg').innerText = 'Thank you for subscribing! Your personalized fruit box will be delivered soon.';
+      document.getElementById('confirmationMsg').innerText = 'Nice. Expect a temperature-controlled crate of prime overripe fruit on your doorstep.';
       document.getElementById('confirmationMsg').style.display = 'block';
       document.getElementById('subscriptionForm').reset();
     };
   </script>
+  <script src="footer.js"></script>
 </body>
 </html> 

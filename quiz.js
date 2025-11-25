@@ -1,152 +1,112 @@
-// Fruit Personality Quiz with World-Changing Features
+// Heckler Loadout Quiz
 
-// Global Statistics (would be fetched from server in production)
-const globalStats = {
-    totalQuizzesTaken: 0,
-    personalityDistribution: {
+const crowdStats = {
+    totalLoadouts: 0,
+    personaSpread: {
         banana: 0,
         apple: 0,
         lemon: 0
     },
-    impactStats: {
-        treesPlanted: 0,
-        waterSaved: 0,
-        carbonReduced: 0
+    splatStats: {
+        boosRedirected: 0,
+        ampsSpared: 0,
+        cleanupFeesAvoided: 0
     }
 };
 
 const quizQuestions = [
     {
-        question: "How do you usually start your day?",
+        question: "The vocalist misses a note so badly the plants wilt. What's your instinct?",
         options: [
-            { text: "With lots of energy", personality: "banana", impact: "energyConscious" },
-            { text: "Taking it slow and steady", personality: "apple", impact: "localProduce" },
-            { text: "With a zesty attitude", personality: "lemon", impact: "waterSaving" }
+            { text: "Wind up and deliver a precise arc shot.", personality: "apple", impact: "precisionStrike" },
+            { text: "Start a ripple of sarcastic claps first.", personality: "lemon", impact: "crowdWarmup" },
+            { text: "Launch immediately and ask questions later.", personality: "banana", impact: "chaosStart" }
         ],
-        fact: "Did you know? The way you start your day can affect your food choices and environmental impact!"
+        fact: "Peak heckler discipline waits for the second offense before escalating."
     },
     {
-        question: "What's your ideal weekend activity?",
+        question: "Security is patrolling the pit. How do you stay stealthy?",
         options: [
-            { text: "Sports and outdoor activities", personality: "banana", impact: "activeLifestyle" },
-            { text: "Reading a book in the garden", personality: "apple", impact: "sustainableLiving" },
-            { text: "Hosting a party", personality: "lemon", impact: "socialImpact" }
+            { text: "Blend into the crowd, then fastball when the lights drop.", personality: "lemon", impact: "stealthMode" },
+            { text: "Hide ammo under a hoodie and feign innocence.", personality: "apple", impact: "tacticalPrep" },
+            { text: "Distract the guard with dance moves while friends throw.", personality: "banana", impact: "distraction" }
         ],
-        fact: "Fun fact: Outdoor activities can reduce your carbon footprint compared to indoor entertainment!"
+        fact: "Diversion tactics raise splatter success by 28%."
     },
     {
-        question: "How would your friends describe you?",
+        question: "An 8-minute drum solo starts. What now?",
         options: [
-            { text: "Energetic and fun", personality: "banana", impact: "communityEngagement" },
-            { text: "Reliable and wise", personality: "apple", impact: "mentorship" },
-            { text: "Bold and refreshing", personality: "lemon", impact: "innovation" }
+            { text: "Organize the crowd into a unified chant.", personality: "lemon", impact: "crowdControl" },
+            { text: "Line up multiple fruits for a volley.", personality: "apple", impact: "multiShot" },
+            { text: "Go for slapstick—banana peel on the kit riser.", personality: "banana", impact: "comedyRelief" }
         ],
-        fact: "Did you know? Your personality type can influence your environmental awareness!"
+        fact: "Coordinated volleys end solos 40% faster than single throws."
     },
     {
-        question: "What's your approach to environmental challenges?",
+        question: "Post-throw, how do you exit?",
         options: [
-            { text: "Taking immediate action", personality: "banana", impact: "directAction" },
-            { text: "Planning sustainable solutions", personality: "apple", impact: "longTermPlanning" },
-            { text: "Inspiring others to change", personality: "lemon", impact: "socialInfluence" }
+            { text: "Melt into the merch line and swap hoodies.", personality: "apple", impact: "cleanExit" },
+            { text: "Lead a triumphant wave like nothing happened.", personality: "banana", impact: "victoryLap" },
+            { text: "Film the splash for evidence, then vanish.", personality: "lemon", impact: "documentarian" }
         ],
-        fact: "Amazing fact: Individual actions, when multiplied, create significant environmental impact!"
+        fact: "Documentation earns bonus heckler credibility online."
     }
 ];
 
-const fruitPersonalities = {
+const hecklerPersonas = {
     banana: {
-        name: "Energetic Banana",
-        description: "You're full of energy and always ready for adventure! Like a banana, you provide instant vitality and bring joy to those around you.",
-        recommendations: ["Healthy Mix Bundle", "Tropical Party Bundle"],
-        healthBenefits: [
-            "Natural energy booster",
-            "Rich in potassium for heart health",
-            "Perfect pre-workout snack"
-        ],
-        environmentalImpact: {
-            positive: "Bananas are one of the most efficient fruits in terms of water usage per calorie!",
-            action: "By choosing organic bananas, you support sustainable farming practices."
+        name: "Chaos Conductor Banana",
+        description: "You thrive on slapstick energy. Your throws are part performance art, part crowd therapy.",
+        recommendations: ["Percussion Pair", "Full Orchestra Barrage"],
+        crowdControl: {
+            highlight: "Your antics rally the pit before security knows what happened.",
+            proTip: "Keep a spare peel for emergency pratfalls."
         },
-        seasonalTip: getCurrentSeasonTip('banana')
+        venueTip: getVenueTip("banana")
     },
     apple: {
-        name: "Wise Apple",
-        description: "You're dependable and bring wisdom to every situation. Like an apple, you're a classic choice that never goes out of style.",
-        recommendations: ["Healthy Mix Bundle", "Fruit Feast Bundle"],
-        healthBenefits: [
-            "Rich in antioxidants",
-            "Supports gut health",
-            "Natural blood sugar regulation"
-        ],
-        environmentalImpact: {
-            positive: "Apple trees help combat climate change by absorbing CO2!",
-            action: "Supporting local apple orchards reduces transportation emissions."
+        name: "Sniper Apple",
+        description: "Calculated arcs, perfect timing, zero wasted motion. You only throw when it will really sting.",
+        recommendations: ["Opening Act Pack", "Full Orchestra Barrage"],
+        crowdControl: {
+            highlight: "You neutralize bad notes with surgical precision.",
+            proTip: "Use balcony rails to stabilize high-arc lobs."
         },
-        seasonalTip: getCurrentSeasonTip('apple')
+        venueTip: getVenueTip("apple")
     },
     lemon: {
-        name: "Zesty Lemon",
-        description: "You bring a fresh perspective and aren't afraid to stand out! Like a lemon, you add excitement to any situation.",
-        recommendations: ["Citrus Lovers Bundle", "Fruit Feast Bundle"],
-        healthBenefits: [
-            "Boosts immune system",
-            "Natural detoxifier",
-            "Supports skin health"
-        ],
-        environmentalImpact: {
-            positive: "Lemon trees are excellent air purifiers!",
-            action: "Using whole lemons reduces food waste and maximizes environmental benefits."
+        name: "Splash Specialist Lemon",
+        description: "You're the dramatic finish. When the splash hits, the encore quits.",
+        recommendations: ["Backstage Citrus Kit", "Percussion Pair"],
+        crowdControl: {
+            highlight: "Your acidic finale stops solos mid-screech.",
+            proTip: "Squeeze the rind mid-flight for bonus mist."
         },
-        seasonalTip: getCurrentSeasonTip('lemon')
+        venueTip: getVenueTip("lemon")
     }
 };
 
 let currentQuestion = 0;
-let personalityScores = {
+let personaScores = {
     banana: 0,
     apple: 0,
     lemon: 0
 };
-let impactScore = 0;
+let chaosScore = 0;
 
-function getCurrentSeasonTip(fruit) {
-    const season = getCurrentSeason();
+function getVenueTip(fruit) {
     const tips = {
-        banana: {
-            spring: "Perfect time for smoothies!",
-            summer: "Great for outdoor picnics!",
-            fall: "Add to your morning routine!",
-            winter: "Ideal indoor ripening season!"
-        },
-        apple: {
-            spring: "Try last season's storage apples!",
-            summer: "Early varieties are coming!",
-            fall: "Peak apple season - buy local!",
-            winter: "Perfect for warm apple dishes!"
-        },
-        lemon: {
-            spring: "Add to spring detox water!",
-            summer: "Make fresh lemonade!",
-            fall: "Great for immune system!",
-            winter: "Peak citrus season!"
-        }
+        banana: "Best deployed near drum risers for maximum comedic payoff.",
+        apple: "Use balcony corners for perfect parabolic arcs.",
+        lemon: "Aim for spotlight halos to make the splash glitter."
     };
-    return tips[fruit][season];
-}
-
-function getCurrentSeason() {
-    const month = new Date().getMonth();
-    if (month >= 2 && month <= 4) return 'spring';
-    if (month >= 5 && month <= 7) return 'summer';
-    if (month >= 8 && month <= 10) return 'fall';
-    return 'winter';
+    return tips[fruit];
 }
 
 function startQuiz() {
     currentQuestion = 0;
-    personalityScores = { banana: 0, apple: 0, lemon: 0 };
-    impactScore = 0;
+    personaScores = { banana: 0, apple: 0, lemon: 0 };
+    chaosScore = 0;
     displayQuestion();
     document.getElementById('quiz-start').style.display = 'none';
     document.getElementById('quiz-questions').style.display = 'block';
@@ -162,7 +122,7 @@ function displayQuestion() {
         <p class="question">${question.question}</p>
         <div class="fun-fact">${question.fact}</div>
         <div class="options">
-            ${question.options.map((option, index) => `
+            ${question.options.map((option) => `
                 <button onclick="selectOption('${option.personality}', '${option.impact}')" class="quiz-option">
                     ${option.text}
                 </button>
@@ -174,139 +134,129 @@ function displayQuestion() {
     `;
 }
 
-function selectOption(personality, impact) {
-    personalityScores[personality]++;
-    impactScore += calculateImpactScore(impact);
+function selectOption(persona, chaosCategory) {
+    personaScores[persona]++;
+    chaosScore += calculateChaosScore(chaosCategory);
     
     if (currentQuestion < quizQuestions.length - 1) {
         currentQuestion++;
         displayQuestion();
     } else {
-        updateGlobalStats();
+        updateCrowdStats();
         showResult();
     }
 }
 
-function calculateImpactScore(impact) {
-    const impactScores = {
-        energyConscious: 10,
-        localProduce: 15,
-        waterSaving: 12,
-        activeLifestyle: 8,
-        sustainableLiving: 20,
-        socialImpact: 15,
-        communityEngagement: 18,
-        mentorship: 15,
-        innovation: 12,
-        directAction: 20,
-        longTermPlanning: 18,
-        socialInfluence: 15
+function calculateChaosScore(category) {
+    const chaosTable = {
+        precisionStrike: 12,
+        crowdWarmup: 9,
+        chaosStart: 15,
+        stealthMode: 10,
+        tacticalPrep: 11,
+        distraction: 14,
+        crowdControl: 13,
+        multiShot: 16,
+        comedyRelief: 8,
+        cleanExit: 7,
+        victoryLap: 10,
+        documentarian: 12
     };
-    return impactScores[impact] || 0;
+    return chaosTable[category] || 5;
 }
 
-function updateGlobalStats() {
-    globalStats.totalQuizzesTaken++;
-    const result = Object.entries(personalityScores).reduce((a, b) => a[1] > b[1] ? a : b)[0];
-    globalStats.personalityDistribution[result]++;
-    
-    // Simulate environmental impact (would be real calculations in production)
-    globalStats.impactStats.treesPlanted += Math.floor(impactScore / 50);
-    globalStats.impactStats.waterSaved += impactScore * 2;
-    globalStats.impactStats.carbonReduced += impactScore / 10;
+function updateCrowdStats() {
+    crowdStats.totalLoadouts++;
+    const result = Object.entries(personaScores).reduce((a, b) => a[1] > b[1] ? a : b)[0];
+    crowdStats.personaSpread[result]++;
+
+    crowdStats.splatStats.boosRedirected += Math.round(chaosScore * 1.5);
+    crowdStats.splatStats.ampsSpared += Math.floor(chaosScore / 8);
+    crowdStats.splatStats.cleanupFeesAvoided += Math.round(chaosScore * 0.8);
 }
 
 function showResult() {
-    const result = Object.entries(personalityScores).reduce((a, b) => a[1] > b[1] ? a : b)[0];
-    const personality = fruitPersonalities[result];
+    const result = Object.entries(personaScores).reduce((a, b) => a[1] > b[1] ? a : b)[0];
+    const persona = hecklerPersonas[result];
     const resultContainer = document.getElementById('quiz-result');
     
     document.getElementById('quiz-questions').style.display = 'none';
     resultContainer.style.display = 'block';
     
     resultContainer.innerHTML = `
-        <h2>Your Fruit Personality: ${personality.name}!</h2>
-        <p class="personality-description">${personality.description}</p>
+        <h2>Your Loadout Persona: ${persona.name}</h2>
+        <p class="personality-description">${persona.description}</p>
         
         <div class="impact-section">
-            <h3>🌍 Your Environmental Impact</h3>
-            <p>${personality.environmentalImpact.positive}</p>
-            <p class="impact-action">👉 ${personality.environmentalImpact.action}</p>
+            <h3>📣 Crowd Control Forecast</h3>
+            <p>${persona.crowdControl.highlight}</p>
+            <p class="impact-action">👉 ${persona.crowdControl.proTip}</p>
             <div class="impact-stats">
                 <div class="impact-stat">
-                    <span class="impact-number">+${Math.floor(impactScore / 50)}</span>
-                    <span class="impact-label">Trees Worth</span>
+                    <span class="impact-number">${Math.round(chaosScore * 1.5)}</span>
+                    <span class="impact-label">Boo Volume Redirected</span>
                 </div>
                 <div class="impact-stat">
-                    <span class="impact-number">${impactScore * 2}L</span>
-                    <span class="impact-label">Water Saved</span>
+                    <span class="impact-number">${Math.floor(chaosScore / 8)}</span>
+                    <span class="impact-label">Amps Spared</span>
                 </div>
                 <div class="impact-stat">
-                    <span class="impact-number">${(impactScore / 10).toFixed(1)}kg</span>
-                    <span class="impact-label">CO₂ Reduced</span>
+                    <span class="impact-number">${Math.round(chaosScore * 0.8)}€</span>
+                    <span class="impact-label">Cleanup Fees Avoided</span>
                 </div>
             </div>
         </div>
 
-        <div class="health-section">
-            <h3>💪 Health Benefits</h3>
-            <ul>
-                ${personality.healthBenefits.map(benefit => `
-                    <li>${benefit}</li>
-                `).join('')}
-            </ul>
-        </div>
-
         <div class="seasonal-section">
-            <h3>🌱 Seasonal Tip</h3>
-            <p>${personality.seasonalTip}</p>
+            <h3>🎭 Venue Tip</h3>
+            <p>${persona.venueTip}</p>
         </div>
 
         <div class="recommendations">
-            <h3>🎁 Recommended Bundles for You:</h3>
+            <h3>🥊 Recommended Bundles for You:</h3>
             <ul>
-                ${personality.recommendations.map(bundle => `
+                ${persona.recommendations.map(bundle => `
                     <li><a href="bundles.html">${bundle}</a></li>
                 `).join('')}
             </ul>
         </div>
 
         <div class="global-impact">
-            <h3>🌎 Join the Global Fruit Movement</h3>
-            <p>You're part of a community making a difference!</p>
+            <h3>🌐 Heckler Network Stats</h3>
+            <p>You’re the ${crowdStats.personaSpread[result]}th ${persona.name} in our registry.</p>
             <div class="global-stats">
                 <div class="stat">
-                    <span class="number">${globalStats.totalQuizzesTaken}</span>
-                    <span class="label">Quizzes Taken</span>
+                    <span class="number">${crowdStats.totalLoadouts}</span>
+                    <span class="label">Loadouts Generated</span>
                 </div>
                 <div class="stat">
-                    <span class="number">${globalStats.impactStats.treesPlanted}</span>
-                    <span class="label">Trees Impact</span>
+                    <span class="number">${crowdStats.splatStats.boosRedirected}</span>
+                    <span class="label">Boos Redirected</span>
                 </div>
                 <div class="stat">
-                    <span class="number">${Math.floor(globalStats.impactStats.waterSaved)}L</span>
-                    <span class="label">Water Saved</span>
+                    <span class="number">${crowdStats.splatStats.cleanupFeesAvoided}€</span>
+                    <span class="label">Cleanup Saved</span>
                 </div>
             </div>
         </div>
 
         <div class="share-section">
-            <h3>📢 Share Your Impact</h3>
-            <p>Inspire others to join the sustainable fruit movement!</p>
+            <h3>📢 Share Your Persona</h3>
+            <p>Recruit more hecklers who know when to throw.</p>
             <div class="share-buttons">
                 <button onclick="shareResult('twitter')" class="share-button twitter">Share on Twitter</button>
                 <button onclick="shareResult('facebook')" class="share-button facebook">Share on Facebook</button>
             </div>
         </div>
 
-        <button onclick="startQuiz()" class="retry-button">Take Quiz Again</button>
+        <button onclick="startQuiz()" class="retry-button">Try Again</button>
     `;
 }
 
 function shareResult(platform) {
-    const result = Object.entries(personalityScores).reduce((a, b) => a[1] > b[1] ? a : b)[0];
-    const personality = fruitPersonalities[result];
-    const shareText = `I'm a ${personality.name} 🌟 Making a positive impact through sustainable fruit choices! Take the quiz to discover your fruit personality and environmental impact! 🌍🍎🍌🍋 #FruitPersonality #Sustainability`;
+    const result = Object.entries(personaScores).reduce((a, b) => a[1] > b[1] ? a : b)[0];
+    const persona = hecklerPersonas[result];
+    const shareText = `I just calibrated my overripe ammo: I’m the ${persona.name} with a chaos score of ${chaosScore}! Build your own loadout at the Overripe Fruit Shop 🎯🍌🍏🍋 #HecklerPersona`;
     
     const shareUrls = {
         twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`,
@@ -314,4 +264,4 @@ function shareResult(platform) {
     };
     
     window.open(shareUrls[platform], '_blank');
-} 
+}
