@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fresh Lemon - Fruit Shop</title>
+    <title>Sour Finale Lemon - Overripe Arsenal</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -46,9 +46,9 @@
         <div style="font-size: 4rem" role="img" aria-label="Lemon emoji">
           🍋
         </div>
-        <h1>Lemon</h1>
+        <h1>Sour Finale Lemon</h1>
         <div class="product-desc" aria-label="Product description">
-          When life gives you lemons, make a website.
+          Acidic finale for guitarists who refuse to end the solo. High splash radius, low remorse.
         </div>
         <div style="margin-top: 1.2rem">
           <button
@@ -60,6 +60,7 @@
           </button>
         </div>
         <div id="factsContainer"></div>
+        <div id="throwStats" class="throw-stats" aria-live="polite"></div>
       </div>
     </main>
     <script src="shop.js"></script>
@@ -69,10 +70,29 @@
       document.getElementById("addToBasket").onclick = function () {
         addToBasket("lemon");
       };
-      
+
       // Add facts section
       document.getElementById("factsContainer").innerHTML = createFactsSection("lemon");
       initFactsCarousel();
+
+      const lemonProfile = PRODUCTS.lemon;
+      if (lemonProfile) {
+        document.getElementById("throwStats").innerHTML = `
+          <div class="stat-chip">
+            <span class="stat-label">Bruise Meter</span>
+            <strong>${lemonProfile.bruiseLevel}</strong>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">Recommended Use</span>
+            <strong>${lemonProfile.recommendedUse}</strong>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">Splat Score</span>
+            <strong>${lemonProfile.splatScore}/10</strong>
+          </div>
+          <p class="stat-note">Throw style: ${lemonProfile.throwStyle}</p>
+        `;
+      }
     </script>
   </body>
 </html>

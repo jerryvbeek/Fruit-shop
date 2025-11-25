@@ -1,57 +1,57 @@
 const FRUIT_FACTS = {
   apple: {
     nutrition: {
-      calories: "95 kcal",
-      fiber: "4.5g",
-      vitamin_c: "14% DV"
+      calories: "95 splat-fuel",
+      fiber: "4.5g grip support",
+      vitamin_c: "14% ego-melt"
     },
     facts: [
-      "Apples float in water because they are 25% air",
-      "There are over 7,500 varieties of apples grown worldwide",
-      "The science of apple growing is called pomology"
+      "Each apple is shelved for exactly 48 hours to reach optimal thud density.",
+      "Core firmness lets you arc over tall amps without losing trajectory.",
+      "Our bruising room plays free jazz to accelerate aesthetic damage."
     ],
     benefits: [
-      "Supports heart health",
-      "Helps maintain healthy blood sugar levels",
-      "Rich in antioxidants"
+      "Heavy enough to make a point, soft enough to avoid lawsuits.",
+      "Predictable spiral for high balconies.",
+      "Green skin glows under stage lights for dramatic photos."
     ],
-    season: "Best from September to November"
+    season: "Ships year-round, with bonus bruises during festival season."
   },
   banana: {
     nutrition: {
-      calories: "105 kcal",
-      fiber: "3.1g",
-      potassium: "422mg"
+      calories: "105 giggles",
+      fiber: "3.1g whip",
+      potassium: "422mg slip-factor"
     },
     facts: [
-      "Bananas are berries, but strawberries aren't!",
-      "They naturally produce a happy hormone called serotonin",
-      "Wild bananas have large seeds and little flesh"
+      "Tested against wind resistance for accurate side-arm throws.",
+      "Naturally adhesive peel increases stage hazard bonus points.",
+      "Each banana is spot-rated on our proprietary Heckler Scale."
     ],
     benefits: [
-      "Great source of quick energy",
-      "Supports muscle function",
-      "Aids in digestion"
+      "Maximum comedic timing once it lands.",
+      "Flexible body lets you sling from cramped audiences.",
+      "Built-in follow-up gag: the peel."
     ],
-    season: "Available year-round"
+    season: "Peak pratfall potential: always."
   },
   lemon: {
     nutrition: {
-      calories: "20 kcal",
-      fiber: "2.4g",
-      vitamin_c: "51% DV"
+      calories: "20 volts",
+      fiber: "2.4g zing",
+      vitamin_c: "51% sting"
     },
     facts: [
-      "One tree can produce up to 600 pounds of lemons per year",
-      "They were once used to combat scurvy in sailors",
-      "Ancient Romans believed lemons could neutralize poison"
+      "Pressure-tested for juice eruptions visible from the cheap seats.",
+      "Wrinkled skin holds chalk for writing taunts pre-throw.",
+      "Preferred by horn sections looking for precise hit-and-hiss."
     ],
     benefits: [
-      "Boosts immune system",
-      "Aids in iron absorption",
-      "Supports skin health"
+      "Creates instant encore deterrent.",
+      "High-pitched splash to match key changes.",
+      "Aromatic mist doubles as crowd wake-up call."
     ],
-    season: "Peak season from November to March"
+    season: "Best deployed during winter tours when singers catch colds."
   }
 };
 
