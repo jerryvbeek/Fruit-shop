@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fresh Banana - Fruit Shop</title>
+    <title>Stage Slap Banana - Overripe Arsenal</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -46,9 +46,9 @@
         <div style="font-size: 4rem" role="img" aria-label="Banana emoji">
           🍌
         </div>
-        <h1>Banana</h1>
+        <h1>Stage Slap Banana</h1>
         <div class="product-desc" aria-label="Product description">
-          Nature's energy bar. Also, monkeys approve!
+          Equal parts projectile and slapstick, meant for rhythm sections ignoring basic tempo.
         </div>
         <div style="margin-top: 1.2rem">
           <button
@@ -60,18 +60,39 @@
           </button>
         </div>
         <div id="factsContainer"></div>
+        <div id="throwStats" class="throw-stats" aria-live="polite"></div>
       </div>
     </main>
     <script src="shop.js"></script>
     <script src="fruit-facts.js"></script>
+    <script src="footer.js"></script>
     <script>
       document.getElementById("addToBasket").onclick = function () {
         addToBasket("banana");
       };
-      
+
       // Add facts section
       document.getElementById("factsContainer").innerHTML = createFactsSection("banana");
       initFactsCarousel();
+
+      const bananaProfile = PRODUCTS.banana;
+      if (bananaProfile) {
+        document.getElementById("throwStats").innerHTML = `
+          <div class="stat-chip">
+            <span class="stat-label">Bruise Meter</span>
+            <strong>${bananaProfile.bruiseLevel}</strong>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">Recommended Use</span>
+            <strong>${bananaProfile.recommendedUse}</strong>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">Splat Score</span>
+            <strong>${bananaProfile.splatScore}/10</strong>
+          </div>
+          <p class="stat-note">Throw style: ${bananaProfile.throwStyle}</p>
+        `;
+      }
     </script>
   </body>
 </html>

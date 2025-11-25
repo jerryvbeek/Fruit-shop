@@ -1,27 +1,51 @@
 const PRODUCTS = {
-  apple: { name: "Apple", emoji: "🍏" },
-  banana: { name: "Banana", emoji: "🍌" },
-  lemon: { name: "Lemon", emoji: "🍋" },
+  apple: {
+    name: "Bruised Granny Apple",
+    emoji: "🍏",
+    tagline: "Reliable arc with a satisfyingly dramatic thud.",
+    bruiseLevel: "Surface bruised, core solid",
+    recommendedUse: "Lead singers who missed rehearsal",
+    splatScore: 7,
+    throwStyle: "High-arc lobs"
+  },
+  banana: {
+    name: "Stage Slap Banana",
+    emoji: "🍌",
+    tagline: "High comedy value with sticky aftermath.",
+    bruiseLevel: "Fully spotted & flexible",
+    recommendedUse: "Drummers who ignore the metronome",
+    splatScore: 9,
+    throwStyle: "Side-arm whip"
+  },
+  lemon: {
+    name: "Sour Finale Lemon",
+    emoji: "🍋",
+    tagline: "Sharp splash radius for encore-stoppers.",
+    bruiseLevel: "Wrinkled skin, juice intact",
+    recommendedUse: "Guitarists clinging to 8-minute solos",
+    splatScore: 8,
+    throwStyle: "Direct fastball"
+  }
 };
 
 const BUNDLES = {
   healthy_mix: {
-    name: "Healthy Mix",
+    name: "Opening Act Pack",
     products: ["apple", "banana"],
     emoji: "🍏🍌"
   },
   citrus_lovers: {
-    name: "Citrus Lovers",
+    name: "Backstage Citrus Kit",
     products: ["lemon", "apple"],
     emoji: "🍋🍏"
   },
   tropical_party: {
-    name: "Tropical Party",
+    name: "Percussion Pair",
     products: ["banana", "lemon"],
     emoji: "🍌🍋"
   },
   fruit_feast: {
-    name: "Fruit Feast",
+    name: "Full Orchestra Barrage",
     products: ["apple", "banana", "lemon"],
     emoji: "🍏🍌🍋"
   }
@@ -107,6 +131,61 @@ if (document.readyState !== "loading") {
   renderBasketIndicator();
 } else {
   document.addEventListener("DOMContentLoaded", renderBasketIndicator);
+}
+
+function renderArmoryGrid() {
+  const grid = document.getElementById("armoryGrid");
+  if (!grid) return;
+
+  grid.innerHTML = "";
+  Object.entries(PRODUCTS).forEach(([key, product]) => {
+    const card = document.createElement("article");
+    card.className = "armory-card";
+    card.setAttribute("data-product-card", key);
+    card.innerHTML = `
+      <div class="armory-emoji" role="img" aria-label="${product.name}">
+        ${product.emoji}
+      </div>
+      <h3>${product.name}</h3>
+      <p class="armory-tagline">${product.tagline}</p>
+      <div class="armory-stats">
+        <div class="stat-chip">
+          <span class="stat-label">Bruise Meter</span>
+          <strong>${product.bruiseLevel}</strong>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">Splat Score</span>
+          <strong>${product.splatScore}/10</strong>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">Throw Style</span>
+          <strong>${product.throwStyle}</strong>
+        </div>
+      </div>
+      <p class="armory-use">Best for: ${product.recommendedUse}</p>
+      <button class="cart-action-secondary" data-product-key="${key}">
+        Arm Basket
+      </button>
+    `;
+    grid.appendChild(card);
+  });
+
+  grid.querySelectorAll("[data-product-key]").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      const productKey = event.currentTarget.getAttribute("data-product-key");
+      addToBasket(productKey);
+      event.currentTarget.textContent = "Added!";
+      setTimeout(() => {
+        event.currentTarget.textContent = "Arm Basket";
+      }, 1200);
+    });
+  });
+}
+
+if (document.readyState !== "loading") {
+  renderArmoryGrid();
+} else {
+  document.addEventListener("DOMContentLoaded", renderArmoryGrid);
 }
 
 // Patch basket functions to update indicator

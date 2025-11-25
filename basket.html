@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shopping Basket - Fruit Shop</title>
+    <title>Payload Manifest - Overripe Arsenal</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -43,7 +43,10 @@
     </header>
     <main id="main-content" role="main">
       <div class="content-box">
-        <h1>Your Shopping Basket</h1>
+        <h1>Payload Manifest</h1>
+        <p style="text-align:center; margin-top:0; color:#b5b3bd;">
+          Double-check your ammo before the band attempts another encore.
+        </p>
         <ul
           class="order-list"
           id="basketList"
@@ -51,19 +54,20 @@
         ></ul>
         <div class="cart-buttons-row" role="group" aria-label="Basket actions">
           <button id="clearBasket" aria-label="Clear all items from basket">
-            Clear Basket
+            Dump Loadout
           </button>
           <a
             href="checkout.html"
             id="checkoutLink"
             aria-label="Proceed to checkout"
           >
-            <button id="checkoutBtn">Checkout</button>
+            <button id="checkoutBtn">Secure Throwables</button>
           </a>
         </div>
       </div>
     </main>
     <script src="shop.js"></script>
+    <script src="footer.js"></script>
     <script>
       renderBasket();
       document.getElementById("clearBasket").onclick = function () {
